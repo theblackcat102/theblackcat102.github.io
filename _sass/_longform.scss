@@ -1,0 +1,292 @@
+#main.longform {
+  max-width: 46rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.longform {
+  .page {
+    float: none;
+    width: auto;
+    padding: 0;
+  }
+
+  .page__title {
+    margin-bottom: 0.4em;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.12;
+    overflow-wrap: break-word;
+  }
+
+  .page__inner-wrap > header {
+    .page__meta,
+    .page__date {
+      display: inline;
+      float: none;
+      color: $dark-gray;
+      font-size: 0.82rem;
+    }
+
+    .page__meta + .page__date::before {
+      margin-inline: 0.45em;
+      content: "·";
+    }
+
+    .fa {
+      display: none;
+    }
+  }
+
+  .page__content {
+    color: $darker-gray;
+    font-size: clamp(1.125rem, calc(1rem + 0.3vw), 1.25rem);
+    line-height: 1.62;
+    overflow-wrap: break-word;
+
+    h2 {
+      margin-top: 1.5em;
+      padding: 0;
+      border: 0;
+    }
+
+    h3 {
+      margin-top: 1.5em;
+    }
+  }
+
+  .page__content a,
+  .footnotes a {
+    color: #256981;
+    text-underline-offset: 0.13em;
+  }
+
+  .page__content [id],
+  .footnotes li[id] {
+    scroll-margin-top: $masthead-height + 24px;
+  }
+
+  .page__content .footnotes {
+    margin-top: 2em;
+    padding-top: 0.75em;
+    border-top: 1px solid $border-color;
+  }
+
+  .footnotes {
+    color: $dark-gray;
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    ol, li, p {
+      font-size: inherit;
+    }
+
+    p + p {
+      margin-top: 0.65em;
+    }
+
+    li + li {
+      margin-top: 0.65em;
+    }
+  }
+
+  .page__related {
+    float: none;
+    max-width: 43rem;
+    margin-inline: auto;
+  }
+}
+
+.longform__toc {
+  margin: 1.25rem 0;
+  padding: 0.75rem 0.2rem;
+  border-block: 1px solid $border-color;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    ul {
+      margin-top: 0;
+      padding-left: 0.7rem;
+    }
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    position: relative;
+    padding: 0.35rem 0.55rem 0.35rem 1rem;
+    color: $gray;
+    text-decoration: none;
+
+    &:hover {
+      color: $darker-gray;
+    }
+
+    &[aria-current] {
+      color: #111;
+
+      &::before {
+        position: absolute;
+        left: 0.2rem;
+        content: "\2022";
+      }
+    }
+  }
+}
+
+/* Unnumbered margin note: put {: .sidenote} under a paragraph, right after the
+   paragraph it comments on. Shown inline when there is no margin. */
+.longform .page__content .sidenote {
+  padding-left: 1em;
+  border-left: 3px solid $border-color;
+  color: $dark-gray;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.longform__toc[hidden],
+.longform__notes[hidden] {
+  display: none;
+}
+
+@media screen and (min-width: 60em) {
+  #main.longform {
+    max-width: 96rem;
+  }
+
+  .longform .page__inner-wrap {
+    display: grid;
+    grid-template-columns: minmax(9rem, 12rem) minmax(0, 43rem);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    justify-content: center;
+
+    > * {
+      grid-column: 2;
+    }
+
+    > header {
+      grid-row: 1;
+    }
+
+    > .page__content {
+      grid-row: 2;
+    }
+
+    > .longform__toc {
+      position: sticky;
+      top: $masthead-height + 24px;
+      grid-area: 2 / 1;
+      align-self: start;
+      max-height: calc(100vh - #{$masthead-height + 48px});
+      margin: 1.5rem 0 0;
+      border: 0;
+      overflow-y: auto;
+
+      summary {
+        display: none;
+      }
+
+      ul {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 78em) {
+  .longform .page__inner-wrap {
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 43rem) minmax(9rem, 1fr);
+
+    > .longform__notes {
+      position: relative;
+      grid-area: 2 / 3;
+      align-self: start;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+  }
+
+  /* longform.js sets the top of each note */
+  .longform__notes {
+    color: $dark-gray;
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    .footnotes > ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footnotes > ol > li,
+    .sidenote {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: 0;
+      font-size: inherit;
+    }
+
+    .footnotes > ol > li > p:first-child {
+      margin-top: 0;
+    }
+
+    .footnotes > ol > li > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footnotes > ol > li > p:first-child::before {
+      margin-right: 0.3em;
+      font-size: 0.7em;
+      vertical-align: 0.45em;
+      line-height: 0;
+      content: counter(list-item);
+    }
+
+    .reversefootnote {
+      display: none;
+    }
+  }
+}
+
+@media print {
+  .longform__toc {
+    display: none;
+  }
+}
+
+/* Crop the cover to a banner so the title stays on the first screen. */
+.page__hero:has(+ #main.longform) .page__hero-image {
+  display: block;
+  height: clamp(11rem, 24vw, 21rem);
+  object-fit: cover;
+  object-position: 50% 72%;
+}
+
+.longform .page__content .small-figure {
+  display: block;
+  max-width: 18rem;
+  margin: 2em auto;
+  text-align: center;
+
+  img {
+    margin-bottom: 0.5em;
+  }
+
+  figcaption {
+    font-family: inherit;
+    font-size: 0.85rem;
+  }
+}
